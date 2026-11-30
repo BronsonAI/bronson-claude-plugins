@@ -9,6 +9,7 @@ anyone installing anything.
 | Skill | What it does |
 |---|---|
 | `bronson-engineering-workflow` | The conventions the rest build on — Linear, branch naming, the develop/main strategy, commits, artifacts, docs placement, toolchain |
+| `bronson-linear-rules` | How to write a Linear issue: one checkable result with Done when, points as the owner's own attention (0/1/2/3/5, 8 = split), milestones, bugs, blocked, hand-over for acceptance |
 | `start-ticket` | Reads a Linear ticket, cuts the branch, writes intent/spec/plan, stops at the plan-approval gate |
 | `pr-create` | Gates the branch and fixes what blocks, opens a draft PR, then marks it ready and requests `BronsonAI/engineering` |
 | `pr-gate` | Reviews a PR, or a branch before its PR exists, against the review policy. Preflight on your own PR; asks before reviewing someone else's |
