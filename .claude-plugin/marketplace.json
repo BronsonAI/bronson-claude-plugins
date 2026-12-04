@@ -9,6 +9,16 @@
       "name": "engineering-workflow",
       "source": "./plugins/engineering-workflow",
       "description": "The Bronson engineering workflow end to end: start a Linear ticket, open and gate PRs, act on review feedback, hotfix, release, and audit accessibility. Bundles the Linear and Notion MCP servers."
+    },
+    {
+      "name": "superpowers",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/obra/superpowers.git",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "description": "Third-party (obra/superpowers), pinned to v7.0.2: brainstorming, subagent-driven development with review, systematic debugging and red/green TDD.",
+      "homepage": "https://github.com/obra/superpowers"
     }
   ]
 }

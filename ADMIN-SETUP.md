@@ -10,7 +10,8 @@ record of how, and what to change if it ever moves.
 ```json
 {
   "enabledPlugins": {
-    "engineering-workflow@bronson-tools": true
+    "engineering-workflow@bronson-tools": true,
+    "superpowers@bronson-tools": true
   },
   "extraKnownMarketplaces": {
     "bronson-tools": {
@@ -38,6 +39,13 @@ record of how, and what to change if it ever moves.
 Two third-party marketplaces sit alongside ours. Both are pinned to a `ref`, so
 `autoUpdate: false` is right for them — only `bronson-tools` tracks a moving `main` and
 needs `autoUpdate: true`.
+
+`superpowers` is third-party too, but it is listed in *our* marketplace rather than by
+allowing Anthropic's `claude-plugins-official` marketplace, which would make its 300-odd
+plugins installable — about half bring their own MCP servers, which undoes the MCP lock
+below, and many add hooks that run shell commands.
+Our entry pins it to a commit `sha`, so it only changes through a PR here. Add any other
+third-party plugin the same way, never by allowing a whole public marketplace.
 
 What each key does:
 

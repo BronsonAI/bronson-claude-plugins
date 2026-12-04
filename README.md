@@ -85,6 +85,15 @@ Validate before merging:
 claude plugin validate .
 ```
 
+## Third-party plugins
+
+`marketplace.json` also lists vetted third-party plugins, each pinned to a commit `sha`
+of its upstream repo — today only `superpowers` (`obra/superpowers`). Listing them here
+instead of allowing a public marketplace keeps every seat to plugins we have reviewed.
+To update one, change its `sha` in a PR after reading the upstream diff: the bump changes
+Claude's behaviour for everyone, the same as a skill change. Enabling a new one also needs
+its `enabledPlugins` line in managed settings (see `ADMIN-SETUP.md`).
+
 ## MCP servers
 
 The plugin bundles Linear and Notion over HTTP, each authenticating by browser OAuth on
