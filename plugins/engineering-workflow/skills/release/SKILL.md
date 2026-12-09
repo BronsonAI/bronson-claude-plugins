@@ -1,6 +1,6 @@
 ---
 name: release
-description: Promote develop to main — collect what is shipping into a changelog, open the release PR, gate it, and move the shipped Linear tickets to Done. Use when asked to cut a release, promote, ship to production, or merge develop into main.
+description: Promote develop to main — collect what is shipping into a changelog, open the release PR, gate it, and after the deploy report which shipped tickets still await acceptance. Use when asked to cut a release, promote, ship to production, or merge develop into main.
 ---
 
 # release
@@ -128,6 +128,9 @@ Before writing anything, check the shipping set for:
 - **Config or secret changes** that have to be in place in production before the deploy.
   A deploy that needs a secret nobody has set is the most common way a green release
   breaks production.
+- **Tickets not yet accepted** — any shipping ticket still at `Ready for acceptance` or
+  earlier. List them by key; whether unaccepted work ships is the tech lead's call, not
+  this skill's.
 
 ```bash
 git diff --name-only origin/main...origin/develop | grep -iE 'migration|schema|seed|\.env|secret|config|terraform|\.tf$'
@@ -220,8 +223,9 @@ Say explicitly that merging deploys to production and that you have not merged i
 
 Only once the user confirms the merge:
 
-Verify the deploy **before** touching Linear — a ticket moved to `Done` on a failed
-deploy is a lie that nobody re-checks.
+Verify the deploy before reporting anything as shipped. This skill does not change ticket
+statuses: the merge into `develop` already moved each ticket to `Ready for acceptance`,
+and only the person who accepts it sets `Done` (`bronson-linear-rules`).
 
 ```bash
 SHA=$(gh pr view <n> --json mergeCommit --jq .mergeCommit.oid)
@@ -230,7 +234,7 @@ gh run list --commit "$SHA" --limit 5
 
 - Tie the check to the merge commit, not to `--branch main`, which happily returns an
   older run. No run found for that SHA → not verified; say so and stop.
-- Once the deploy run has finished green, show the user the list of tickets you are about
-  to close and move only the ones they confirm. Skip any ticket that still has an open PR.
+- Once the deploy run has finished green, list the shipped tickets with their current
+  status, so the tech lead can see which ones are still waiting for acceptance.
 - Report the deploy run's result. Never report a release as shipped on the strength of the
   merge alone.

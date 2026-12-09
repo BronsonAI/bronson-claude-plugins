@@ -15,7 +15,7 @@ anyone installing anything.
 | `pr-gate` | Reviews a PR, or a branch before its PR exists, against the review policy. Preflight on your own PR; asks before reviewing someone else's |
 | `fix-review` | Triages review feedback, applies it, replies to each thread, re-gates, re-requests the reviewer |
 | `hotfix` | Branches from `main`, ships the fix, opens the back-merge PR down to `develop` |
-| `release` | Builds the changelog and opens the `develop` to `main` promotion PR |
+| `release` | Builds the changelog and opens the `develop` to `main` promotion PR; never sets tickets to Done |
 | `check-accessibility` | WCAG 2.2 AA audit across automated, static and manual passes, then fixes what is safe to fix |
 
 They call each other: `start-ticket` leads into `pr-create`, which runs `pr-gate`, whose
