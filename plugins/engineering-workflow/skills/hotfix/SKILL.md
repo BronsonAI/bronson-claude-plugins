@@ -237,7 +237,10 @@ merged by the end of the session, say so and leave the back-merge as the named n
 
 ## 8. Close out
 
-- Move the Linear ticket to `Done` once both PRs have merged, not just the first.
+- Once both PRs have merged, not just the first, check the ticket is at
+  `Ready for acceptance` and hand it over with evidence (`bronson-linear-rules`, "Close
+  an issue"). Never set `Done`; the person who accepts it does (product for product
+  projects, the tech lead for technical ones).
 - If the root cause needs a durable fix beyond the patch — a test gap, missing alerting,
   a design flaw — draft a follow-up ticket and confirm it with the user.
 

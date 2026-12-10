@@ -68,7 +68,7 @@ a tighter version of it.
 ```markdown
 ## ENG-115 — Case intake Postgres schema
 
-<linear url>
+Fixes ENG-115 · <linear url>
 
 ## What this does
 Two or three sentences in plain terms. What changed, and what it means for a user.
@@ -88,6 +88,9 @@ Write "None" if there is none.
 ## Stacked on
 #41 — this diff includes #41's commits until #41 merges.
 ```
+
+Write `Part of ENG-115` instead of `Fixes ENG-115` when the PR does only part of the
+ticket, so the merge does not move it to `Ready for acceptance`.
 
 Omit the **Stacked on** section when the base is `develop`. Keep it when stacked, so the
 reviewer knows the diff includes the parent's commits until the parent merges.
@@ -169,6 +172,9 @@ is fine and not an error to report.
 
 - Post the PR URL to the Linear issue as a comment or attachment.
 - Move the issue to `In Review`.
+- Leave the rest to Linear: the merge moves the issue to `Ready for acceptance`, and the
+  person who accepts it sets `Done`. Handing over with evidence is the
+  `bronson-linear-rules` "Close an issue" step.
 
 ## 8. Report back
 

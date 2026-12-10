@@ -5,9 +5,10 @@ description: Bronson rules for Linear tickets (issues): split a user story into 
 
 # Linear tickets at Bronson
 
-These rules are newer than the `bronson-engineering-workflow` skill. Where that skill says
-team "Bronson", gives `bronson-123` examples or uses priority numbers, follow this file. Always use
-the issue's real ID.
+This file owns how issues are written, estimated and handed over. Branch names, the PR
+body and the develop/main flow come from `bronson-engineering-workflow`, `start-ticket`
+and `pr-create`; where both cover a point, they say the same thing. Always use the issue's
+real ID.
 
 Use the Linear MCP tools to read and write. If a tool cannot set a field (for example estimate,
 milestone or cycle), say which field and ask the user to set it in Linear.
@@ -107,17 +108,14 @@ Input is a user story from product, or the engineer's own work.
 
 ## Work on an issue: branch and pull request
 
-- Branch: the name Linear gives (**Copy branch name**, `Ctrl`/`Cmd` + `Shift` + `.`), for example
-  `eng-203-request-status-on-case-page`. The issue ID in the branch links branch, PR and issue.
+- Branch: `{type}/{first-name}-{KEY}-{description}`, for example
+  `feature/kevin-ENG-203-request-status-on-case-page`. Do not use Linear's **Copy branch
+  name**. The issue ID in the branch still links branch, PR and issue. `start-ticket` cuts
+  the branch; the full rule is in `bronson-engineering-workflow`.
 - Pull request: into **develop**. Title `[ENG-203] <issue title>`. One reviewer at least;
   no merge without approval. Never commit or merge to `main`: the Monday release belongs to the tech lead.
-- PR description:
-  ```
-  Fixes ENG-203
-
-  What: <what changed>
-  How to test: <steps in Dev, test data>
-  ```
+- PR description: `pr-create` writes it. Its first line under the heading is
+  `Fixes ENG-203`, then what changed and how it was tested.
   `Fixes ENG-203, ENG-204` moves both issues to Ready for acceptance on merge. Use
   `Part of ENG-203` if the PR does only part of the issue; then the merge does not move it.
 - Linear moves the status by itself: PR opened: In Progress. Review requested: In Review.

@@ -15,8 +15,14 @@ Work is tracked on the **Engineering** team (key `ENG`) in the Bronson AI Linear
 workspace. The ticket defines scope. If a request conflicts with or grows beyond the
 ticket, say so rather than silently widening the work.
 
-- Statuses: `Backlog` → `Needs Triaged` → `Todo` → `In Progress` → `In Review` → `Done`,
-  with `Blocked`, `Canceled` and `Duplicate` off to the side.
+- Statuses: `Backlog` → `Needs Triaged` → `Todo` → `In Progress` → `In Review` →
+  `Ready for acceptance` → `Done`, with `Blocked`, `Canceled` and `Duplicate` off to the
+  side.
+- A merged PR moves an issue to `Ready for acceptance`. Only the person who accepts it
+  sets `Done`: product for product projects, the tech lead for technical ones. No skill
+  sets `Done`.
+- How to write, split, estimate, block and hand over an issue is in
+  `bronson-linear-rules`. Where that skill and this one overlap, they say the same thing.
 - The type labels are `Bug`, `Feature` and `Improvement`. One of them belongs on every
   ticket; it drives the branch type and which artifacts get written.
 - Two labels carry hard rules, stated in Linear itself:
